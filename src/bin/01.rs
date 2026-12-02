@@ -1,16 +1,16 @@
-use std::collections::HashMap;
-
 advent_of_code::solution!(1);
 
 pub fn read_input(input: &str) -> Vec<(usize, u64)> {
     
-    let mut counts = [0u64]; 
+    let mut counts = vec![0u64; 1000]; // shortcut: ids assumed < 1000 (max in input is 994)
 
     for line in input.lines() {
         counts[line.parse::<usize>().unwrap()] += 1;
     }
 
-   counts.into_iter().enumerate().collect()
+    let mut sorted: Vec<_> = counts.into_iter().enumerate().filter(|&(_, c)| c > 0).collect();
+    sorted.sort_by_key(|&(_, c)| c);
+    sorted
 }
 
 pub fn part_one(input: &str) -> Option<u64> {
